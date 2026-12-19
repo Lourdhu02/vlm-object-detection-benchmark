@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a focused improvement with a concrete use case
+title: "feat: "
+labels: ["type/feature", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the out-of-scope list in ROADMAP.md first. To add a model or server, use the model support request instead.
+        Wait for the `status/accepted` label before writing code.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to find out about your models or data, and what stops you?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: An example command, report section or JSON field helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools or workarounds, such as supervision or a hand-written script.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you work on this?
+      options:
+        - "Yes, with guidance"
+        - "Maybe"
+        - "No"

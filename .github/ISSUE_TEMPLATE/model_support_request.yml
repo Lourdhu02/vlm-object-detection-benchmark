@@ -1,0 +1,54 @@
+name: Model support request
+description: Ask for a vision-language model or model server to be supported
+title: "model: "
+labels: ["type/feature", "area/adapters", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are accepted when the model or server is publicly available and its box convention can be checked.
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      placeholder: Qwen3-VL-8B-Instruct
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: How is it served?
+      options:
+        - OpenAI-compatible endpoint (Ollama, vLLM, OpenRouter or similar)
+        - Gemini API
+        - Anthropic API
+        - Another hosted API
+        - Another local server
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentation for detection or grounding
+      description: Links to the model's own documentation on how to ask for boxes and how it returns them.
+    validations:
+      required: true
+  - type: textarea
+    id: convention
+    attributes:
+      label: Box convention, if known
+      description: Coordinate order, scale (pixels, 0 to 1, 0 to 1000) and whether coordinates refer to the original or resized image. Say how you know.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example response
+      description: A raw response for a public or synthetic image, with the image's source and licence.
+      render: text
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you write the adapter or profile?
+      options:
+        - "Yes, with guidance"
+        - "Maybe"
+        - "No"

@@ -1,0 +1,23 @@
+name: Documentation
+description: Something in the documentation is wrong, unclear or missing
+title: "docs: "
+labels: ["type/docs", "status/needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File or page
+      placeholder: docs/METHODOLOGY.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional. Small fixes can go straight to a pull request instead.

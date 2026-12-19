@@ -1,0 +1,21 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For ideas that are not ready to be an issue, and for comments on docs/METHODOLOGY.md.
+        Check the out-of-scope list in ROADMAP.md first.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should the benchmark do differently, and for which kind of dataset or model?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: A concrete case where the current plan would give a misleading or unhelpful result.
+    validations:
+      required: true

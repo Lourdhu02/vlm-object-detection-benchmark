@@ -1,0 +1,76 @@
+# Single source of truth for repository labels.
+# Apply with `gh label create NAME --color COLOUR --description TEXT --force`.
+# See docs/MAINTAINING.md.
+
+- name: type/bug
+  color: d73a4a
+  description: Something does not work as documented
+- name: type/feature
+  color: a2eeef
+  description: New behaviour or a new model adapter
+- name: type/docs
+  color: 0075ca
+  description: Documentation only
+- name: type/chore
+  color: cfd3d7
+  description: Tooling, CI, dependencies or refactoring with no user-visible change
+
+- name: status/needs-triage
+  color: fbca04
+  description: Not yet reviewed by a maintainer
+- name: status/needs-info
+  color: f9d0c4
+  description: Waiting for the reporter to add details
+- name: status/accepted
+  color: 0e8a16
+  description: Agreed and ready for a pull request
+- name: status/blocked
+  color: b60205
+  description: Waiting on another issue or an upstream change
+
+- name: good first issue
+  color: 7057ff
+  description: Small, well-described task for a first contribution
+- name: help wanted
+  color: 008672
+  description: The maintainer would welcome a pull request
+- name: priority/high
+  color: e11d21
+  description: Breaks scoring, loses data or blocks a release
+- name: breaking-change
+  color: 5319e7
+  description: Changes the CLI, JSON output, box profiles or cache schema
+- name: security
+  color: ee0701
+  description: Security hardening; report vulnerabilities privately
+- name: duplicate
+  color: cccccc
+  description: Already reported in another issue
+- name: wontfix
+  color: ffffff
+  description: Out of scope or declined, with a reason in the issue
+- name: dependencies
+  color: 0366d6
+  description: Dependency update, usually from Dependabot
+
+- name: area/datasets
+  color: 1d76db
+  description: COCO and YOLO loading, validation and sampling
+- name: area/adapters
+  color: 1d76db
+  description: Model server adapters and response parsing
+- name: area/boxes
+  color: 1d76db
+  description: Box profiles and conversions
+- name: area/metrics
+  color: 1d76db
+  description: Matching, precision, recall, mAP, cost and latency
+- name: area/cache
+  color: 1d76db
+  description: SQLite response cache
+- name: area/report
+  color: 1d76db
+  description: HTML report, overlays and JSON output
+- name: area/cli
+  color: 1d76db
+  description: Commands, options, exit codes and the runner

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "VLM Object Detection Benchmark"
+type: software
+abstract: >-
+  A planned local command-line tool that runs vision-language models on your
+  own COCO or YOLO labelled images, converts each model's boxes to one format,
+  and reports accuracy, cost per image and time per image.
+authors:
+  - alias: Lourdhu02
+repository-code: "https://github.com/Lourdhu02/vlm-object-detection-benchmark"
+license: Apache-2.0
+keywords:
+  - object detection
+  - vision-language models
+  - benchmark
+  - COCO
+  - YOLO

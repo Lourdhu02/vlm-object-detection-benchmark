@@ -1,0 +1,33 @@
+# Local environments and caches
+.venv/
+venv/
+.worktrees/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tool output (planned defaults, see docs/specs/cli.md)
+.boxbench/
+boxbench-runs/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key

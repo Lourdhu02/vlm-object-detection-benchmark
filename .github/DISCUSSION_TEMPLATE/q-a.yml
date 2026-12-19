@@ -1,0 +1,17 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask how to do something. Report reproducible bugs with the bug form instead.
+        Do not post private images, labels, API keys or endpoint URLs with credentials.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you tried
+      description: Command, version, label format (COCO or YOLO) and models, if relevant.

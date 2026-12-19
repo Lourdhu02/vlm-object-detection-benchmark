@@ -1,0 +1,49 @@
+name: Box format report
+description: A model's box convention in this project looks wrong or is missing
+title: "boxes: "
+labels: ["type/bug", "area/boxes", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Box profiles change only with evidence. Use a public or synthetic image, never a private one.
+        Current conventions and their evidence are in docs/BOX-FORMATS.md.
+  - type: input
+    id: model
+    attributes:
+      label: Model, version and server
+      placeholder: Qwen2.5-VL-7B-Instruct on vLLM 0.x
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Convention this project uses or documents
+      description: Quote the row from docs/BOX-FORMATS.md, or say that the model is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Convention you observed
+      description: Coordinate order, scale and reference frame (original or resized image).
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence-type
+    attributes:
+      label: Type of evidence
+      multiple: true
+      options:
+        - The model's own documentation
+        - A maintainer statement in an upstream issue
+        - A reproducible example I ran
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "Links, and for an example: the image source and licence, its size, the prompt, the raw response, and the box you expected in pixels."
+    validations:
+      required: true

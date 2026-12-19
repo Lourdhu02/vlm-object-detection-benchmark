@@ -1,0 +1,21 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - wontfix
+      - dependencies
+  categories:
+    - title: Breaking changes
+      labels: [breaking-change]
+    - title: Security
+      labels: [security]
+    - title: New features
+      labels: [type/feature]
+    - title: Bug fixes
+      labels: [type/bug]
+    - title: Documentation
+      labels: [type/docs]
+    - title: Maintenance
+      labels: [type/chore]
+    - title: Other changes
+      labels: ["*"]

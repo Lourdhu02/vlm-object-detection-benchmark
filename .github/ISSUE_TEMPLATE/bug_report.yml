@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in a released version does not work as documented
+title: "bug: "
+labels: ["type/bug", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. If a model's boxes look shifted, swapped or scaled, use the box format report instead.
+        Do not attach private images or labels, API keys, or endpoint URLs with credentials.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0 or a commit hash
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and configuration
+      description: The exact command you ran and any configuration, with keys removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data to reproduce
+      description: A synthetic or public dataset (name, licence, link) that shows the problem, and its label format (COCO or YOLO).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the error message or the relevant part of the JSON output.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, models and servers used (for example Ollama or vLLM version).
+    validations:
+      required: true

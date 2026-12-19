@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Lourdhu02/vlm-object-detection-benchmark/discussions
+    about: Ask how to do something or discuss an idea that is not ready to be an issue.
+  - name: Report a vulnerability
+    url: https://github.com/Lourdhu02/vlm-object-detection-benchmark/security/advisories/new
+    about: Report security problems privately. Do not open a public issue.
