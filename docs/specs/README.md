@@ -1,6 +1,6 @@
 # Specifications for version 0.1
 
-**Status: Draft.** Written 18 December 2026, before any code. They will change when the step 0 demand test and the first code meet real model output. Nothing here is built.
+**Status: Draft.** Written 18 December 2026. Version 0.1 implements them and its tests cover them on synthetic data. They stay Draft until runs against real models confirm them, and may change then.
 
 | Spec | What it fixes |
 |---|---|

@@ -1,6 +1,6 @@
 # Command-line specification, version 0.1
 
-**Status: Draft**, 18 December 2026. Nothing here exists yet. The command name follows [ADR 0007](../adr/0007-package-name-boxbench.md) (Proposed).
+**Status: Draft**, 18 December 2026. Implemented in version 0.1 and tested with fake model adapters; not yet used against real models. The command name follows [ADR 0007](../adr/0007-package-name-boxbench.md).
 
 ## Commands
 
@@ -14,7 +14,7 @@
 | `boxbench profiles show NAME` | Show one profile's fields and source. | No |
 | `boxbench cache info` | Show cache location, schema version, entry counts per model. | No |
 
-Planned example, not implemented: `boxbench run --labels instances.json --images ./images --models models.yaml --sample 50`
+Example: `boxbench run --labels instances.json --images ./images --models models.yaml --sample 50`
 
 ## Options for `run`
 
@@ -40,7 +40,7 @@ Planned example, not implemented: `boxbench run --labels instances.json --images
 | `--json-only` | no | off | Skip the HTML report. |
 | `--quiet`, `--verbose` | no | | Output level. |
 
-`report` takes `--run DIR` and optional `--out DIR`. `check-profile` takes the dataset, models and calibration options of `run`.
+`report` takes `--run DIR`, optional `--out DIR` (default: the run folder), `--json-only`, `--quiet` and `--verbose`. It reads `run-settings.json` from the run folder. `check-profile` takes the dataset, models, sampling, calibration, cache, timeout and confirmation options of `run`, and exits with 5 when a profile warning is raised. `cache info` takes `--cache PATH`. `validate` takes `--labels`, `--images` and `--format`.
 
 ## Behaviour rules
 
@@ -75,5 +75,6 @@ Planned example, not implemented: `boxbench run --labels instances.json --images
 | `report.html` | One self-contained file, images embedded at reduced size. |
 | `overlays/` | PNG overlays of the worst failures, also embedded in the report. |
 | `run.log` | Plain-text log without keys or full prompts. |
+| `run-settings.json` | Input paths, options, sampled and calibration image IDs and the cache key of each response, read by `boxbench report`. |
 
 The summary printed at the end lists, per model: F1 at 0.5, precision, recall, failed and unparseable counts, median time per image and cost per image, and the path to the report.

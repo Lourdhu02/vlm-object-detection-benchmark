@@ -1,11 +1,11 @@
 # Documentation
 
-Everything here describes planned behaviour unless it says otherwise. There is no code yet.
+Version 0.1 is implemented under `src/boxbench/` and tested on synthetic data only. It has not been validated against real models, so the methodology and specifications stay Proposed or Draft until real runs confirm them.
 
 ## Design
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): proposed components, data flow and public contracts.
-- [METHODOLOGY.md](METHODOLOGY.md): how models will be scored, timed and costed.
+- [ARCHITECTURE.md](ARCHITECTURE.md): components, modules, data flow and public contracts.
+- [METHODOLOGY.md](METHODOLOGY.md): how models are scored, timed and costed.
 - [BOX-FORMATS.md](BOX-FORMATS.md): each model's reported box convention and the internal format.
 - [DATA-POLICY.md](DATA-POLICY.md): where images go, licences, and what may be shared.
 - [adr/](adr/README.md): Architecture Decision Records.

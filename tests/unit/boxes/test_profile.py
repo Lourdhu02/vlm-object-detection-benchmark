@@ -46,7 +46,7 @@ def test_gemini_profile_is_y_first_per_mille() -> None:
     assert profile.resize is None
 
 
-def test_claude_profile_uses_pixels_on_resized_frame() -> None:
+def test_anthropic_profile_uses_pixels_on_resized_frame() -> None:
     profile = load_profile("claude@1")
     assert profile.convention.scale is CoordinateScale.PIXELS
     assert profile.convention.frame is ReferenceFrame.SENT

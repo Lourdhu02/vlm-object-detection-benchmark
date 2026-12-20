@@ -1,6 +1,6 @@
 # Data formats, version 0.1
 
-**Status: Draft**, 18 December 2026. All schemas are versioned from the first release ([ARCHITECTURE.md](../ARCHITECTURE.md)).
+**Status: Draft**, 18 December 2026. Implemented in version 0.1: cache schema version 1 and results schema version 1. All schemas are versioned from the first release ([ARCHITECTURE.md](../ARCHITECTURE.md)).
 
 ## Dataset input
 

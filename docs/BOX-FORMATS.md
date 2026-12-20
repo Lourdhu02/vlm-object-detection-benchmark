@@ -30,6 +30,23 @@ The FindIt benchmark reports that output format strongly affects measured detect
 
 To add or correct a row, open a box format report with a link to the model's own documentation or a reproducible example.
 
+## Built-in profiles
+
+Version 0.1 ships these profiles under `src/boxbench/boxes/profiles/`. `boxbench profiles list` shows them, and `boxbench profiles show NAME` prints one with its prompt. All are unverified.
+
+| Profile | Model row above | Convention | Resize rule |
+|---|---|---|---|
+| `qwen2.5-vl@1` | Qwen2.5-VL | `xyxy`, pixels, sent image | `qwen-smart-resize@1` (factor 28) |
+| `qwen3-vl@1` | Qwen3-VL | `xyxy`, 0 to 1000, original | none |
+| `qwen3.5@1` | Qwen3.5 | `xyxy`, 0 to 1000, original | none |
+| `gemini@1` | Gemini | `yxyx`, 0 to 1000, original | none |
+| `gemma-4@1` | Gemma 4 | `yxyx`, 0 to 1000, original | none |
+| `claude@1` | Claude, standard resolution tier | `xyxy`, pixels, sent image | `anthropic-fit@1` (1568 px edge, 1568 visual tokens) |
+| `claude-high-resolution@1` | Claude, high-resolution tier | `xyxy`, pixels, sent image | `anthropic-fit@1` (2576 px edge, 4784 visual tokens) |
+| `internvl3@1` | InternVL 3, 3.5 | `xyxy`, 0 to 1000, original, `<box>` tags | none |
+
+A models file may also point `profile` at a YAML file of its own, relative to the models file, for a model with no built-in profile.
+
 ## Internal format
 
 **Status: Proposed** (the decision to have one format is [ADR 0003](adr/0003-one-internal-box-format.md)).

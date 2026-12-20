@@ -180,7 +180,7 @@ def test_resized_frame_profile_sends_resized_image_and_maps_back(
     dataset = load_dataset(labels, images, None)
     plan = build_plan(
         dataset,
-        [entry("claude", "claude@1", base_url="https://api.example.org")],
+        [entry("resized", "claude@1", base_url="https://api.example.org")],
         RunOptions(sample_size=None, calibration_size=1),
         "run",
     )
@@ -189,7 +189,7 @@ def test_resized_frame_profile_sends_resized_image_and_maps_back(
         result, outcomes, checks = full_run(
             plan,
             cache,
-            {"claude": detector},
+            {"resized": detector},
             {"fake": Price("fake", 3.0, 15.0, "USD", "2026-12-18", "https://example.org/p")},
         )
     assert detector.sizes[0] == (1537, 784)
@@ -199,10 +199,10 @@ def test_resized_frame_profile_sends_resized_image_and_maps_back(
     assert model.cost.status == MEASURED
     assert model.cost.per_image == pytest.approx((1000 * 3 + 50 * 15) / 1_000_000)
     assert plan.hosted_disclosures()[0].provider_host == "api.example.org:443"
-    check = checks["claude"]
+    check = checks["resized"]
     assert check is not None
     assert not check.warning
-    assert outcomes["claude"][0].sent_size.width == 1537
+    assert outcomes["resized"][0].sent_size.width == 1537
 
 
 def test_repeats_call_each_image_again_and_keep_one_summary_per_repeat(

@@ -1,6 +1,6 @@
 # Evaluation methodology
 
-**Status: Proposed.** This is how version 0.1 plans to score models. Nothing has been measured. Updated on 18 December 2026 with the findings in [research/technical-scoring.md](research/technical-scoring.md). Comments are welcome in the Ideas category of Discussions.
+**Status: Proposed.** This is how version 0.1 scores models. It is implemented and tested on synthetic data; nothing has been measured on real models. Updated on 18 December 2026 with the findings in [research/technical-scoring.md](research/technical-scoring.md). Comments are welcome in the Ideas category of Discussions.
 
 ## What is compared
 
@@ -31,8 +31,8 @@ Decision proposed in [ADR 0006](adr/0006-score-without-confidence.md).
 - **Headline: precision, recall and F1 at IoU 0.5**, overall and per class. These need no confidence score. FindIt, Roboflow's evals and the Ultralytics leaderboard all report F1 or precision and recall for VLMs `[V]`.
 - **F1 averaged over IoU 0.50 to 0.95** in steps of 0.05, to reward tight boxes.
 - **AP50 and mAP (0.50 to 0.95)**, COCO style, as secondary figures. When a model returns no scores, boxes are ranked by listing order within an image and images are taken in sorted ID order, and the value is labelled "rank by listing order". RF100-VL and lmms-eval instead set every score to 1.0 `[V]`; in pycocotools that makes mAP depend on image order, because ties keep input order `[V]` source, `[I]` consequence.
-- **Cross-check.** mAP on fixtures is compared with pycocotools and supervision before release ([TESTING.md](TESTING.md)).
-- **Optional Hungarian matching** for F1, recorded in the results, so numbers can be compared with FindIt's method.
+- **Cross-check.** mAP on fixtures is compared with pycocotools and supervision before release ([TESTING.md](TESTING.md)). Not done yet.
+- **Optional Hungarian matching** for F1, recorded in the results, so numbers can be compared with FindIt's method. Not implemented in version 0.1; the results record `greedy_iou_per_class`.
 
 ## Failures are counted, not dropped
 
@@ -72,6 +72,21 @@ Every result records:
 - start and end times of the run.
 
 Endpoint URLs containing credentials and API keys are never recorded.
+
+## Choices made in version 0.1
+
+These details are fixed in the code and recorded in `results.json`. They are open to change after real runs.
+
+- Model scores rank boxes only when every prediction of a model in the run carries one; otherwise the rank method is listing order.
+- AP uses 101-point interpolated precision, as pycocotools does, with at most 100 boxes per image and class. Classes with no label boxes in the sample are left out of AP and mAP. mAP is the mean over the ten IoU thresholds and the classes.
+- A prediction lying inside a crowd box of its class (intersection over the prediction's own area at or above the threshold) is ignored. Crowd boxes are never counted as missed.
+- A box whose label matches no class counts as a false positive in the overall figures and is left out of the per-class table. Label synonyms are supported in the code but not yet exposed on the command line.
+- Predicted boxes are clipped to the image and counted; boxes with zero or negative area after conversion are rejected and counted, and score nothing.
+- The profile check scores each reading by F1 at IoU 0.5 on the calibration images. A reading is "clearly better" when its F1 is at least 0.2 higher than the declared profile's.
+- Latency is the time of the last attempt of a request. The first request that was not served from the cache is reported on its own; the median and 90th percentile (nearest rank) cover the rest.
+- Cost uses successful responses only. It is "reported" when every response carries the API's own cost, "measured" when every response has token counts and the prices file has the model, and "unknown" otherwise. Gemini thinking tokens are counted as output tokens.
+- Defaults: temperature 0, at most 2048 output tokens, 5 calibration images, 50 sampled images, seed 0.
+- The cache key covers the adapter, endpoint host, model ID, prompt, generation settings, image hash, sent size and resize rule. Two model entries that make the same request share cached answers.
 
 ## What the results do not show
 

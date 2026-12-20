@@ -15,19 +15,21 @@ If readers ask how to run the comparison on their own data, build the tool. If n
 
 ## Version 0.1: the benchmark (build weeks 4 to 14, launch weeks 15 to 16, about 50 hours)
 
-- [ ] Load COCO or YOLO labels and sample a subset.
-- [ ] Adapter for any OpenAI-compatible endpoint (covers vLLM, Ollama, llama.cpp server, LM Studio, SGLang, OpenRouter), sending base64 images ([ADR 0009](docs/adr/0009-send-base64-and-pre-resize.md)).
-- [ ] Adapter for Gemini.
-- [ ] Adapter for Anthropic, with images pre-resized.
-- [ ] A box-convention profile per model.
-- [ ] A check on a calibration subset that detects a wrong profile ([ADR 0008](docs/adr/0008-one-convention-per-model-run.md)).
-- [ ] Precision, recall and F1 as headline; AP50 and mAP labelled with the rank method ([ADR 0006](docs/adr/0006-score-without-confidence.md)).
-- [ ] Cost and time per image.
-- [ ] A resumable SQLite cache of responses.
-- [ ] One HTML report showing the worst failures as image overlays.
-- [ ] JSON output for CI.
+- [x] Load COCO or YOLO labels and sample a subset.
+- [x] Adapter for any OpenAI-compatible endpoint (covers vLLM, Ollama, llama.cpp server, LM Studio, SGLang, OpenRouter), sending base64 images ([ADR 0009](docs/adr/0009-send-base64-and-pre-resize.md)).
+- [x] Adapter for Gemini.
+- [x] Adapter for Anthropic, with images pre-resized.
+- [x] A box-convention profile per model.
+- [x] A check on a calibration subset that detects a wrong profile ([ADR 0008](docs/adr/0008-one-convention-per-model-run.md)).
+- [x] Precision, recall and F1 as headline; AP50 and mAP labelled with the rank method ([ADR 0006](docs/adr/0006-score-without-confidence.md)).
+- [x] Cost and time per image.
+- [x] A resumable SQLite cache of responses.
+- [x] One HTML report showing the worst failures as image overlays.
+- [x] JSON output for CI.
 - [ ] README with a demo image, one-line install and real numbers.
 - [ ] Draft specs in [docs/specs/](docs/specs/README.md) accepted.
+
+Ticked items have code and tests on synthetic data. None has been run against a real model yet, and every built-in box profile is still unverified. The two open items need real runs.
 
 ## Version 0.2: converter (planned)
 

@@ -1,6 +1,6 @@
 # Adapter contract, version 0.1
 
-**Status: Draft**, 18 December 2026. The contract is internal for 0.x ([ARCHITECTURE.md](../ARCHITECTURE.md)); this page describes behaviour, not code.
+**Status: Draft**, 18 December 2026. The contract is internal for 0.x ([ARCHITECTURE.md](../ARCHITECTURE.md)); this page describes behaviour. Version 0.1 implements it in `src/boxbench/adapters/`, tested against mocked HTTP responses only.
 
 ## Role
 

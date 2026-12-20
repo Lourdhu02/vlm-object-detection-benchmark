@@ -1,6 +1,6 @@
 # Contributing
 
-The project is pre-release: there is a plan, a draft methodology and no code. Right now, evidence about models and box formats helps more than pull requests.
+The project is pre-release. Version 0.1 is implemented and tested on synthetic data, but it has not been run against real models. Evidence about models and box formats, such as recorded responses for fixture images, helps as much as code.
 
 Read [README.md](README.md), [PLAN.md](PLAN.md) and [RESEARCH.md](RESEARCH.md) before proposing a change to scope. RESEARCH.md contains search summaries `[S]` and inferences `[I]`; verify a claim before treating it as something the tool will do.
 

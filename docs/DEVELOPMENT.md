@@ -1,6 +1,6 @@
 # Development workflow
 
-There is no code yet. The commands below apply once `pyproject.toml` and `uv.lock` exist; until then CI skips every Python job.
+The package lives in `src/boxbench/` and its tests in `tests/`. `pyproject.toml` holds the dependencies and the ruff, mypy and pytest settings; `uv.lock` pins every version, and CI installs from it with `uv sync --locked`.
 
 ## Tooling
 
@@ -11,13 +11,18 @@ There is no code yet. The commands below apply once `pyproject.toml` and `uv.loc
 | Type checks | mypy |
 | Tests | pytest |
 
-Python 3.11, 3.12 and 3.13 are supported on Linux, Windows and macOS. The ruff, mypy and pytest settings will live in `pyproject.toml`, including the paths mypy checks, so that the commands below need no arguments.
+Python 3.11, 3.12 and 3.13 are supported on Linux, Windows and macOS. The ruff, mypy and pytest settings live in `pyproject.toml`, including the paths mypy checks (`src` and `tests`, strict mode), so the commands below need no arguments.
+
+Runtime dependencies are kept to three: Pillow, httpx and PyYAML. Add another only with a reason in the pull request.
 
 ## Setup
 
+`uv sync` creates `.venv` from `uv.lock`, including the `dev` group (pytest, ruff, mypy). `uv run pytest` then confirms the setup works:
+
 ```sh
-uv sync                  # create .venv from uv.lock, including dev tools
-uv run pytest            # confirm the setup works
+uv sync
+uv run pytest
+uv run boxbench --help
 ```
 
 Add a dependency with `uv add <package>`, or `uv add --dev <package>` for tools. Commit `pyproject.toml` and `uv.lock` together.
@@ -31,8 +36,9 @@ uv run ruff format --check
 uv run ruff check
 uv run mypy
 uv run pytest
-uv build                 # only when packaging changed
 ```
+
+Run `uv build` as well when packaging changed. The built-in profile YAML files under `src/boxbench/boxes/profiles/` must be in the wheel.
 
 `uv run ruff format` and `uv run ruff check --fix` apply fixes. Tests must not call real model APIs by default; see [TESTING.md](TESTING.md).
 

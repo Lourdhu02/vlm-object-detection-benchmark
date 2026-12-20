@@ -1,6 +1,13 @@
 # Testing
 
-There are no tests yet. This is the policy the first code will follow. Commands are in [DEVELOPMENT.md](DEVELOPMENT.md).
+This is the test policy. Commands are in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Current tests
+
+- `tests/unit/` covers pure logic: box geometry and conversions, resize rules, profiles, parsers, matching, precision, recall, F1, AP and mAP with hand-worked numbers, cost, latency and the adapters against mocked HTTP (`httpx.MockTransport`).
+- `tests/integration/` covers the loaders, the cache, the runner, the reports and every command-line exit code. Datasets are generated in temporary folders: Pillow draws plain rectangles on a plain background, so the true box is known exactly. A fake model adapter finds the drawn rectangle and answers in a chosen box convention.
+- `tests/golden/` and `tests/live/` are still empty. No recorded response from a real model exists yet, so every built-in profile is unverified.
+- mAP has not yet been cross-checked against pycocotools or supervision; the hand-worked cases follow pycocotools' 101-point interpolation.
 
 ## Kinds of test
 
