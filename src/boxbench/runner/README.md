@@ -10,4 +10,4 @@ Will contain:
 
 Naming: `plan` for what will run, `execute` for running it. No metric code here.
 
-Tests: integration tests with a fake adapter and a temporary cache ([tests/integration/](../../../tests/integration/README.md)).
+Tests: integration tests with a fake adapter and a temporary cache ([tests/integration/](../../../tests/integration/)).

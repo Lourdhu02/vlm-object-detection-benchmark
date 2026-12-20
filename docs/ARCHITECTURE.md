@@ -55,7 +55,7 @@ The skeleton exists as folders with READMEs only. Package name follows [ADR 0007
 
 | Folder | Component | Spec |
 |---|---|---|
-| [src/boxbench/datasets/](../src/boxbench/datasets/README.md) | Dataset loader | [specs/data-formats.md](specs/data-formats.md) |
+| [src/boxbench/datasets/](../src/boxbench/datasets/) | Dataset loader | [specs/data-formats.md](specs/data-formats.md) |
 | [src/boxbench/boxes/](../src/boxbench/boxes/) | Box profiles, conversions, resize rules, profile check | [BOX-FORMATS.md](BOX-FORMATS.md) |
 | [src/boxbench/boxes/profiles/](../src/boxbench/boxes/profiles/) | Profile data files | [specs/data-formats.md](specs/data-formats.md) |
 | [src/boxbench/parsing/](../src/boxbench/parsing/README.md) | Response parser | [BOX-FORMATS.md](BOX-FORMATS.md) |
