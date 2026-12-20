@@ -1,6 +1,6 @@
 # parsing
 
-**Planned. No code yet.** Turns a model's raw text into labelled boxes in that model's own convention, before [boxes/](../boxes/README.md) converts them. Implements the parser field of each profile in [BOX-FORMATS.md](../../../docs/BOX-FORMATS.md).
+**Planned. No code yet.** Turns a model's raw text into labelled boxes in that model's own convention, before [boxes/](../boxes/) converts them. Implements the parser field of each profile in [BOX-FORMATS.md](../../../docs/BOX-FORMATS.md).
 
 Will contain parsers for:
 
