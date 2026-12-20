@@ -61,7 +61,7 @@ The skeleton exists as folders with READMEs only. Package name follows [ADR 0007
 | [src/boxbench/parsing/](../src/boxbench/parsing/) | Response parser | [BOX-FORMATS.md](BOX-FORMATS.md) |
 | [src/boxbench/adapters/](../src/boxbench/adapters/README.md) | Model adapters | [specs/adapter-contract.md](specs/adapter-contract.md) |
 | [src/boxbench/runner/](../src/boxbench/runner/README.md) | Runner | [specs/functional.md](specs/functional.md) |
-| [src/boxbench/cache/](../src/boxbench/cache/README.md) | Response cache | [specs/data-formats.md](specs/data-formats.md) |
+| [src/boxbench/cache/](../src/boxbench/cache/) | Response cache | [specs/data-formats.md](specs/data-formats.md) |
 | [src/boxbench/metrics/](../src/boxbench/metrics/) | Metrics | [METHODOLOGY.md](METHODOLOGY.md) |
 | [src/boxbench/report/](../src/boxbench/report/README.md) | Reporters | [specs/data-formats.md](specs/data-formats.md) |
 | [src/boxbench/cli/](../src/boxbench/cli/README.md) | Command line | [specs/cli.md](specs/cli.md) |
