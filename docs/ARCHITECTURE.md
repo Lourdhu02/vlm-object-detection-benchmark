@@ -65,7 +65,7 @@ The skeleton exists as folders with READMEs only. Package name follows [ADR 0007
 | [src/boxbench/metrics/](../src/boxbench/metrics/README.md) | Metrics | [METHODOLOGY.md](METHODOLOGY.md) |
 | [src/boxbench/report/](../src/boxbench/report/README.md) | Reporters | [specs/data-formats.md](specs/data-formats.md) |
 | [src/boxbench/cli/](../src/boxbench/cli/README.md) | Command line | [specs/cli.md](specs/cli.md) |
-| [tests/](../tests/README.md) | Unit, integration, golden, live tests and fixtures | [TESTING.md](TESTING.md) |
+| [tests/](../tests/) | Unit, integration, golden, live tests and fixtures | [TESTING.md](TESTING.md) |
 | [examples/](../examples/README.md) | Example models and prices files | [specs/data-formats.md](specs/data-formats.md) |
 | [demand-test/](../demand-test/README.md) | Step 0 hand-run test | [ADR 0005](adr/0005-test-demand-before-building.md) |
 | [scripts/](../scripts/README.md) | Maintainer scripts, not installed | [MAINTAINING.md](MAINTAINING.md) |
