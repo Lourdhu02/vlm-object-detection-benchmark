@@ -101,6 +101,15 @@ class ResizeSpec:
 
 
 @dataclass(frozen=True)
+class ImageDescription:
+    path: Path
+    original_sha256: str
+    original_size: ImageSize
+    sent_size: ImageSize
+    resize_rule: str | None
+
+
+@dataclass(frozen=True)
 class PreparedImage:
     data: bytes
     media_type: str
@@ -124,16 +133,27 @@ def _encode(image: Image.Image, source_format: str | None) -> tuple[bytes, str]:
     return buffer.getvalue(), "image/png"
 
 
-def prepare_image(path: Path, resize: ResizeSpec | None) -> PreparedImage:
+def describe_image(path: Path, resize: ResizeSpec | None) -> ImageDescription:
     original_bytes = path.read_bytes()
-    digest = hashlib.sha256(original_bytes).hexdigest()
     with Image.open(io.BytesIO(original_bytes)) as image:
         original_size = ImageSize(image.width, image.height)
-        sent_size = resize.target_size(original_size) if resize else original_size
+    return ImageDescription(
+        path=path,
+        original_sha256=hashlib.sha256(original_bytes).hexdigest(),
+        original_size=original_size,
+        sent_size=resize.target_size(original_size) if resize else original_size,
+        resize_rule=resize.identifier if resize else None,
+    )
+
+
+def encode_for_sending(description: ImageDescription) -> PreparedImage:
+    original_bytes = description.path.read_bytes()
+    sent_size = description.sent_size
+    with Image.open(io.BytesIO(original_bytes)) as image:
         source_format = image.format
-        if sent_size == original_size and source_format in SENDABLE_FORMATS:
+        if sent_size == description.original_size and source_format in SENDABLE_FORMATS:
             data, media_type = original_bytes, SENDABLE_FORMATS[source_format]
-        elif sent_size == original_size:
+        elif sent_size == description.original_size:
             image.load()
             data, media_type = _encode(image, source_format)
         else:
@@ -142,8 +162,12 @@ def prepare_image(path: Path, resize: ResizeSpec | None) -> PreparedImage:
     return PreparedImage(
         data=data,
         media_type=media_type,
-        original_sha256=digest,
-        original_size=original_size,
+        original_sha256=description.original_sha256,
+        original_size=description.original_size,
         sent_size=sent_size,
-        resize_rule=resize.identifier if resize else None,
+        resize_rule=description.resize_rule,
     )
+
+
+def prepare_image(path: Path, resize: ResizeSpec | None) -> PreparedImage:
+    return encode_for_sending(describe_image(path, resize))
