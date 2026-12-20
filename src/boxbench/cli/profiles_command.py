@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import argparse
 
 from boxbench.boxes.profile import list_profiles, load_profile
