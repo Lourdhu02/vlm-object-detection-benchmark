@@ -1,0 +1,14 @@
+name: qwen3.5
+version: 1
+order: xyxy
+scale: per_mille
+frame: original
+parser: json
+json_output: false
+prompt: >-
+  Locate every object of these categories in the image: $classes.
+  Report bbox coordinates in JSON format as a list of objects with the keys
+  "bbox_2d" and "label".
+source: https://docs.voxel51.com/plugins/plugins_ecosystem/qwen3_5_vl.html
+evidence: "[V][W]"
+verification: unverified

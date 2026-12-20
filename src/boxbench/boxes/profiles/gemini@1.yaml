@@ -1,0 +1,14 @@
+name: gemini
+version: 1
+order: yxyx
+scale: per_mille
+frame: original
+parser: json
+json_output: true
+prompt: >-
+  Detect every object of these categories in the image: $classes.
+  Return a JSON list where each entry has "box_2d" as [ymin, xmin, ymax, xmax]
+  normalised to 0-1000 and "label" set to one of the categories.
+source: https://aistudio.google.com/docs/image-understanding
+evidence: "[V]"
+verification: unverified

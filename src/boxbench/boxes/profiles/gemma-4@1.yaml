@@ -1,0 +1,12 @@
+name: gemma-4
+version: 1
+order: yxyx
+scale: per_mille
+frame: original
+parser: json
+json_output: false
+prompt: >-
+  detect $classes. Output only json with "box_2d" and "label" for each object.
+source: https://gemma.ai/get-started/capabilities/image/
+evidence: "[V]"
+verification: unverified
