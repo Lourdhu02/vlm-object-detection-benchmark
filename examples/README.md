@@ -1,9 +1,13 @@
 # examples
 
-**Planned. Nothing here yet.** Example input files for [cli.md](../docs/specs/cli.md), using the formats in [data-formats.md](../docs/specs/data-formats.md):
+Example input files for the command line in [cli.md](../docs/specs/cli.md), in the formats described in [data-formats.md](../docs/specs/data-formats.md). A test loads each file, so they stay valid.
 
-- a models file with one local Ollama model, one vLLM model and one hosted model, with key variable names but no keys;
-- a prices file, every row with `checked_on` and `source`, marked as an example to be rechecked ([technical-pricing.md](../docs/research/technical-pricing.md));
-- a short walk-through on a small public dataset whose licence allows redistribution.
+| File | Content |
+|---|---|
+| [models.local.example.yaml](models.local.example.yaml) | One local model served by Ollama. No key and no data leaves the machine. |
+| [models.mixed.example.yaml](models.mixed.example.yaml) | An Ollama model, a vLLM model on the local network, and Gemini and Anthropic models. Keys are read from the environment variables named in `api_key_env`. |
+| [prices.example.yaml](prices.example.yaml) | A prices file. The numbers are placeholders, not real prices: read the pricing page named in `source`, then set the prices and `checked_on` yourself ([technical-pricing.md](../docs/research/technical-pricing.md)). |
 
-Naming: `models.<setup>.example.yaml`, `prices.example.yaml`. Files ending in `.example.yaml` must never hold real keys.
+Replace `your-gemini-model-id` and `your-claude-model-id` with the model IDs you use. Files ending in `.example.yaml` must never hold real keys.
+
+A walk-through on a small public dataset whose licence allows redistribution is still to be written.

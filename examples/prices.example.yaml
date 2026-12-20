@@ -1,0 +1,16 @@
+prices:
+  - model: your-gemini-model-id
+    input_per_million: 1.00
+    output_per_million: 5.00
+    currency: USD
+    checked_on: 2026-12-18
+    source: https://aistudio.google.com/docs/pricing
+    tier: standard
+
+  - model: your-claude-model-id
+    input_per_million: 1.00
+    output_per_million: 5.00
+    currency: USD
+    checked_on: 2026-12-18
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    tier: standard

@@ -1,0 +1,6 @@
+models:
+  - name: qwen3-vl-ollama
+    adapter: openai-compatible
+    base_url: http://localhost:11434/v1
+    model: qwen3-vl:8b
+    profile: qwen3-vl@1
